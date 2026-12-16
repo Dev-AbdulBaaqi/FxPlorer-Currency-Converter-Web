@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf6f0" />
+    <meta
+      name="description"
+      content="Explore historical currency exchange rates and understand how rates have changed over time."
+    />
+    <link rel="manifest" href="manifest.json" />
+    <title>Historical Rates — FXplorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/history.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <script type="module" src="js/history.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <img class="brand" href="index.html" src="fxplorer-logo.svg" style="height: 50px;">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation"
+      >
+        <span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Converter</a
+        ><a class="nav-link" href="rates.html">Exchange Rates</a
+        ><a class="nav-link active" aria-current="page" href="history.html"
+          >History</a
+        >
+      </nav>
+      <span class="header-note"><i></i> Reference rates, made clear</span>
+    </header>
+    <main class="page-shell content-page">
+      <section class="page-intro">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span> LOOK BACK, MOVE FORWARD
+        </p>
+        <h1>Historical<br /><em>Exchange Rates</em></h1>
+        <p>
+          Put today's rate in context. Follow a currency pair through the ups,
+          downs and everything in between.
+        </p>
+      </section>
+      <section class="history-panel">
+        <div class="history-toolbar">
+          <label class="toolbar-control"
+            ><span>From</span
+            ><select
+              id="history-from"
+              aria-label="Historical base currency"
+            ></select
+          ></label>
+          <span class="pair-divider" aria-hidden="true">/</span>
+          <label class="toolbar-control"
+            ><span>To</span
+            ><select
+              id="history-to"
+              aria-label="Historical quote currency"
+            ></select
+          ></label>
+          <div
+            class="range-tabs"
+            role="group"
+            aria-label="Historical date range"
+          >
+            <button
+              class="range-button active"
+              data-days="7"
+              type="button"
+              aria-pressed="true"
+            >
+              7D</button
+            ><button
+              class="range-button"
+              data-days="30"
+              type="button"
+              aria-pressed="false"
+            >
+              30D</button
+            ><button
+              class="range-button"
+              data-days="90"
+              type="button"
+              aria-pressed="false"
+            >
+              90D</button
+            ><button
+              class="range-button"
+              data-days="365"
+              type="button"
+              aria-pressed="false"
+            >
+              1Y
+            </button>
+          </div>
+        </div>
+        <div class="history-summary">
+          <div>
+            <p class="eyebrow" id="pair-label">GBP / USD</p>
+            <p id="history-rate" class="history-rate">—</p>
+            <p id="history-as-of" class="muted-copy">
+              Loading historical data…
+            </p>
+          </div>
+          <div class="period-change">
+            <span>Period change</span><strong id="period-change">—</strong>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas
+            id="history-chart"
+            aria-label="Historical currency exchange rate chart"
+            role="img"
+          ></canvas>
+          <div id="chart-message" class="chart-message" role="status">
+            Loading historical data…
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Starting rate</span><strong id="stat-start">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Highest rate</span><strong id="stat-high">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Lowest rate</span><strong id="stat-low">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Latest rate</span><strong id="stat-latest">—</strong>
+          </article>
+        </div>
+      </section>
+      <p class="data-disclaimer">
+        <span aria-hidden="true">ⓘ</span> Historical data contains available
+        reference observations. Weekends and market holidays may not have a new
+        data point.
+      </p>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner page-shell">
+        <div>
+          <img class="brand" href="index.html" src="fxplorer-logo.svg" style="height: 50px;">
+          <p>Better context for every currency decision.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Converter</a
+          ><a href="rates.html">Exchange Rates</a
+          ><a href="history.html">History</a>
+        </nav>
+        <small>Rates by Frankfurter · Daily reference data</small>
+      </div>
+    </footer>
+  </body>
+</html> 

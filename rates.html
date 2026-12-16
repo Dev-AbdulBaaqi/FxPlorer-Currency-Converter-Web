@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf6f0" />
+    <meta
+      name="description"
+      content="Explore reference exchange rates for currencies around the world."
+    />
+    <link rel="manifest" href="manifest.json" />
+    <title>Exchange Rates — FXplorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/rates.css" />
+    <script type="module" src="js/rates.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <img class="brand" href="index.html" src="fxplorer-logo.svg" style="height: 50px;">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation"
+      >
+        <span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Converter</a>
+        <a class="nav-link active" aria-current="page" href="rates.html">Exchange Rates</a>
+        <!-- <a class="nav-link" href="history.html">History</a> -->
+      </nav>
+      <span class="header-note"><i></i> Reference rates, made clear</span>
+    </header>
+    <main class="page-shell content-page">
+      <section class="page-intro">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span> THE GLOBAL PICTURE
+        </p>
+        <h1>Explore Global<br /><em>Exchange Rates</em></h1>
+        <p>
+          One base currency. A world of reference rates. Browse, compare and
+          find the currency you need.
+        </p>
+      </section>
+      <section class="rates-panel">
+        <div class="rates-toolbar">
+          <label class="toolbar-control base-control"
+            ><span>Base currency</span
+            ><select id="base-currency" aria-label="Base currency"></select
+          ></label>
+          <label class="toolbar-control search-control"
+            ><span>Search currencies</span
+            ><input
+              id="currency-search"
+              type="search"
+              placeholder="Name or code"
+              autocomplete="off"
+          /></label>
+          <button
+            id="refresh-rates"
+            class="button button-outline"
+            type="button"
+          >
+            <span aria-hidden="true">↻</span> Refresh rates
+          </button>
+        </div>
+        <p id="rates-updated" class="update-note" aria-live="polite">
+          Loading reference rates…
+        </p>
+        <div class="table-wrap">
+          <table class="rates-table">
+            <thead>
+              <tr>
+                <th>
+                  <button class="sort-button" data-sort="name" type="button">
+                    Currency <span aria-hidden="true">↕</span>
+                  </button>
+                </th>
+                <th>Code</th>
+                <th>Symbol</th>
+                <th class="numeric">
+                  <button class="sort-button" data-sort="rate" type="button">
+                    Rate per 1 <span id="base-label">—</span>
+                    <span aria-hidden="true">↕</span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="rates-body">
+              <tr>
+                <td colspan="4" class="table-message">
+                  Loading exchange rates…
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="rates-count" class="table-footnote"></p>
+      </section>
+      <!-- <p class="data-disclaimer">
+        <span aria-hidden="true">ⓘ</span> Frankfurter provides daily reference
+        exchange rates from official sources. These are not real-time trading
+        rates.
+      </p> -->
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner page-shell">
+        <div>
+          <img class="brand" href="index.html" src="fxplorer-logo.svg" style="height: 50px;">
+          <p>Better context for every currency decision.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Converter</a
+          ><a href="rates.html">Exchange Rates</a
+          ><a href="history.html">History</a>
+        </nav>
+        <small>Rates by Frankfurter · Daily reference data</small>
+      </div>
+    </footer>
+  </body>
+</html>

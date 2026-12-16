@@ -1,0 +1,161 @@
+.rates-panel {
+  overflow: hidden;
+}
+.rates-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  padding: 21px 23px 17px;
+}
+.toolbar-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #77716a;
+  font-size: 10px;
+  font-weight: 600;
+}
+.toolbar-control select,
+.toolbar-control input {
+  width: 100%;
+  height: 41px;
+  max-width: none;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fdfcfb;
+  color: var(--ink);
+  font-size: 12px;
+}
+.base-control {
+  width: 205px;
+}
+.search-control {
+  width: min(260px, 35%);
+  margin-left: auto;
+}
+.rates-toolbar .button {
+  flex: 0 0 auto;
+}
+.update-note {
+  margin: 0;
+  padding: 0 23px 13px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+}
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.rates-table th {
+  height: 43px;
+  padding: 0 22px;
+  background: #fbfaf8;
+  color: #8b857c;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.45px;
+  white-space: nowrap;
+}
+.rates-table td {
+  height: 53px;
+  padding: 0 22px;
+  border-top: 1px solid #f1eee9;
+  font-size: 11px;
+}
+.rates-table tbody tr:hover {
+  background: #fcfaf7;
+}
+.currency-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rate-flag {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #f2eee8;
+  font-size: 12px;
+}
+.rate-currency-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+.code-cell {
+  font-weight: 700;
+}
+.symbol-cell {
+  color: var(--muted);
+}
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rates-table th.numeric {
+  text-align: right;
+}
+.sort-button {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}
+.sort-button span {
+  color: var(--green);
+}
+.table-message {
+  height: 110px !important;
+  color: var(--muted);
+  text-align: center;
+}
+.table-footnote {
+  margin: 0;
+  padding: 12px 22px;
+  color: #908980;
+  font-size: 9px;
+}
+@media (max-width: 600px) {
+  .rates-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+  }
+  .base-control {
+    width: calc(50% - 5px);
+  }
+  .search-control {
+    width: calc(50% - 5px);
+    margin-left: 0;
+  }
+  .rates-toolbar .button {
+    width: 100%;
+  }
+  .update-note {
+    padding-inline: 15px;
+  }
+  .rates-table th,
+  .rates-table td {
+    padding-inline: 12px;
+  }
+  .rates-table th:first-child,
+  .rates-table td:first-child {
+    min-width: 175px;
+  }
+  .rates-table th:nth-child(3),
+  .rates-table td:nth-child(3) {
+    display: none;
+  }
+}

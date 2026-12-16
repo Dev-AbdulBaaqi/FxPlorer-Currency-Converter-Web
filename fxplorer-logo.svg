@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 140" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">FXplorer</title>
+  <desc id="logo-description">FXplorer wordmark with a globe and crossing exchange arrows forming the X. Explore The Value of Your Money In Every Currency In The World.</desc>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .wordmark-rest, .tagline { fill: #FAF6F0; }
+    }
+  </style>
+  <g fill="none" stroke="#FF4D00" stroke-width="2.5">
+    <circle cx="54" cy="56" r="37"/>
+    <ellipse cx="54" cy="56" rx="17" ry="37"/>
+    <path d="M19 56h70M25 39c8 5 18 7 29 7s21-2 29-7M25 73c8-5 18-7 29-7s21 2 29 7"/>
+  </g>
+  <text x="106" y="82" fill="#FF4D00" font-family="Poppins, sans-serif" font-size="66" font-weight="700">F</text>
+  <g fill="none" stroke="#FF4D00" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <path d="m159 36 37 37m-10-1 10 1-1-10"/>
+    <path d="m159 73 37-37m-10 1 10-1-1 10"/>
+  </g>
+  <text class="wordmark-rest" x="204" y="82" fill="#1A1A1A" font-family="Poppins, sans-serif" font-size="58" font-weight="600">plorer</text>
+  <text class="tagline" x="106" y="116" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="13" font-weight="500">Explore The Value of Your Money In Every Currency In The World.</text>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</svg>

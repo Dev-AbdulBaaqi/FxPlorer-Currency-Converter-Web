@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf6f0" />
+    <meta
+      name="description"
+      content="Convert currencies, explore reference exchange rates and track historical trends with FXplorer."
+    />
+    <link rel="manifest" href="manifest.json" />
+    <title>FXplorer — Convert with confidence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/converter.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <img
+        class="brand"
+        href="index.html"
+        src="fxplorer-logo.svg"
+        style="height: 50px"
+      />
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Open navigation"
+      >
+        <span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" aria-current="page" href="index.html"
+          >Converter</a
+        >
+        <a class="nav-link" href="rates.html">Exchange Rates</a>
+        <!-- <a class="nav-link" href="history.html">History</a> -->
+      </nav>
+      <span class="header-note"><i></i> Reference rates, made clear</span>
+    </header>
+
+    <main>
+      <section class="hero page-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span> A clearer view of currency
+          </p>
+          <h1>Convert currencies<br />with <em>confidence.</em></h1>
+          <p class="hero-text">
+            Explore exchange rates, convert currencies and track how money moves
+            around the world.
+          </p>
+          <a class="text-link" href="rates.html"
+            >Explore all exchange rates <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div></div>
+      </section>
+
+      <section
+        class="converter-section page-shell"
+        aria-labelledby="convert-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / CONVERT</p>
+            <h2 id="convert-title">Make your next move.</h2>
+          </div>
+          <p class="section-aside">
+            Simple conversions.<br />Clarity in every number.
+          </p>
+        </div>
+        <div class="converter-card">
+          <div class="converter-topline">
+            <span class="status-dot"></span><span>Currency converter</span
+            ><span class="reference-label">DAILY REFERENCE RATES</span>
+          </div>
+          <form id="converter-form">
+            <div class="conversion-fields">
+              <label class="currency-field"
+                ><span class="field-label">You send</span
+                ><span class="currency-control"
+                  ><input
+                    id="amount"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step="any"
+                    value="5"
+                    aria-label="Amount to convert" /><select
+                    id="from-currency"
+                    aria-label="Currency to convert from"
+                  ></select></span
+              ></label>
+              <button
+                id="swap-currencies"
+                class="swap-button"
+                type="button"
+                aria-label="Swap currencies"
+              >
+                <span aria-hidden="true">⇄</span>
+              </button>
+              <label class="currency-field"
+                ><span class="field-label">They receive</span
+                ><span class="currency-control"
+                  ><span
+                    class="currency-symbol"
+                    id="to-symbol"
+                    aria-hidden="true"
+                    >€</span
+                  ><select
+                    id="to-currency"
+                    aria-label="Currency to convert to"
+                  ></select></span
+              ></label>
+            </div>
+            <div class="conversion-result">
+              <div>
+                <p class="field-label">Converted amount</p>
+                <p
+                  id="conversion-output"
+                  class="converted-value"
+                  aria-live="polite"
+                >
+                  Loading…
+                </p>
+                <p id="rate-output" class="rate-line">
+                  Fetching the latest available rate
+                </p>
+              </div>
+              <button class="button button-primary" type="submit">
+                Convert <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p id="converter-status" class="status-message" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="popular-section page-shell">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">02 / THE EVERYDAY SIX</p>
+            <h2>Popular currencies.</h2>
+          </div>
+          <a class="text-link" href="rates.html"
+            >View all rates <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div id="popular-currencies" class="popular-grid" aria-live="polite">
+          <p class="loading-note">Loading reference rates…</p>
+        </div>
+      </section>
+
+      <!-- <section class="recent-section page-shell">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">03 / YOUR ACTIVITY</p>
+            <h2>Recent conversions.</h2>
+          </div>
+        </div>
+        <div id="recent-conversions" class="recent-list">
+          <p class="empty-note">Your recent conversions will appear here.</p>
+        </div>
+      </section> -->
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-shell">
+        <div>
+          <img
+            class="brand"
+            href="index.html"
+            src="fxplorer-logo.svg"
+            style="height: 50px"
+          />
+          <p>Better context for every currency decision.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="index.html">Converter</a
+          ><a href="rates.html">Exchange Rates</a
+          ><a href="history.html">History</a>
+        </nav>
+        <small>Rates by Frankfurter · Daily reference data</small>
+      </div>
+    </footer>
+  </body>
+</html>
