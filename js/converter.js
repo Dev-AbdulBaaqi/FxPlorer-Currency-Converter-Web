@@ -89,6 +89,7 @@ function saveRecent(conversion) {
 }
 
 function renderRecent() {
+  if (!recentContainer) return;
   let items = [];
   try {
     const stored = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
@@ -144,10 +145,20 @@ async function renderPopular() {
   }
 }
 
+function updateTargetSymbol() {
+  const currency = currencies.find((item) => item.code === toSelect.value);
+  document.querySelector("#to-symbol").textContent = currency
+    ? currency.symbol || currencyFlag(currency.code)
+    : "";
+}
+
 document.querySelector("#swap-currencies").addEventListener("click", () => {
   const oldFrom = fromSelect.value;
   fromSelect.value = toSelect.value;
   toSelect.value = oldFrom;
+  savePreference("converterFrom", fromSelect.value);
+  savePreference("converterTo", toSelect.value);
+  updateTargetSymbol();
   updateConversion();
 });
 form.addEventListener("submit", updateConversion);
@@ -164,10 +175,7 @@ fromSelect.addEventListener("change", () => {
 });
 toSelect.addEventListener("change", () => {
   savePreference("converterTo", toSelect.value);
-  const currency = currencies.find((item) => item.code === toSelect.value);
-  document.querySelector("#to-symbol").textContent = currency
-    ? currency.symbol || currencyFlag(currency.code)
-    : "";
+  updateTargetSymbol();
   updateConversion();
 });
 
@@ -185,10 +193,7 @@ loadCurrencies()
       currencies,
       preferences.converterTo || "USD",
     );
-    const target = currencies.find((item) => item.code === toSelect.value);
-    document.querySelector("#to-symbol").textContent = target
-      ? target.symbol || currencyFlag(target.code)
-      : "";
+    updateTargetSymbol();
     updateConversion();
     renderPopular();
   })
